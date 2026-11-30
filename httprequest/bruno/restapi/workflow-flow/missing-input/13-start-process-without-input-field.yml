@@ -1,8 +1,7 @@
 info:
   name: 13) start process without input field (validation error)
   type: http
-  seq: 13
-
+  seq: 1
 http:
   method: POST
   url: "{{host}}/restapi/workflow"

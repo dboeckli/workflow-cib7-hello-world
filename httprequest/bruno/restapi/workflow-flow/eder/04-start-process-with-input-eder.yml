@@ -1,8 +1,7 @@
 info:
   name: 4) start process with input eder (gateway branch, User03 = Eder)
   type: http
-  seq: 4
-
+  seq: 1
 http:
   method: POST
   url: "{{host}}/restapi/workflow"

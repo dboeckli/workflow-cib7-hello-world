@@ -2,7 +2,6 @@ info:
   name: 1) start process with default input (gateway default branch, User03 = Default)
   type: http
   seq: 1
-
 http:
   method: POST
   url: "{{host}}/restapi/workflow"

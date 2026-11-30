@@ -1,8 +1,7 @@
 info:
   name: "11) fail branch: read the token variable (status/input)"
   type: http
-  seq: 11
-
+  seq: 2
 http:
   method: GET
   url: "{{host}}/engine-rest/process-instance/{{processInstanceId}}/variables/tokenVariable"
