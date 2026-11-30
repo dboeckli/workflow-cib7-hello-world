@@ -1,8 +1,7 @@
 info:
-  name: 14) start process with empty input (ValidateInputDelegate rejects empty input)
+  name: 13) start process without input field (validation error)
   type: http
-  seq: 14
-
+  seq: 1
 http:
   method: POST
   url: "{{host}}/restapi/workflow"
@@ -15,10 +14,7 @@ http:
       value: testBaggage=workflow-cib7-hello-world
   body:
     type: json
-    data: |-
-      {
-          "input": ""
-      }
+    data: "{}"
   auth:
     type: basic
     username: "{{username}}"
@@ -28,7 +24,7 @@ runtime:
   scripts:
     - type: tests
       code: |-
-        test("empty input returns 400", function () {
+        test("missing input returns 400", function () {
             expect(res.status === 400, "expected 400 but got " + res.status).to.be.true;
         });
 
