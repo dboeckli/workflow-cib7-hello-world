@@ -1,5 +1,13 @@
 # CIB seven Hello World
 
+[![Maven Build](https://github.com/dboeckli/workflow-cib7-hello-world/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/workflow-cib7-hello-world/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_workflow-cib7-hello-world&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_workflow-cib7-hello-world)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_workflow-cib7-hello-world&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_workflow-cib7-hello-world)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_workflow-cib7-hello-world&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_workflow-cib7-hello-world)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_workflow-cib7-hello-world&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_workflow-cib7-hello-world)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_workflow-cib7-hello-world&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_workflow-cib7-hello-world)
+
 ## Abstract
 
 `workflow-cib7-hello-world` is a Spring Boot reference application built on **CIB seven** — the open-source
@@ -275,3 +283,8 @@ sbx run docker.io/domboeckli/sbx-opencode:latest `
     . `
     "C:\development\maven-repo:ro"
 ```
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Boot courses on Udemy.
