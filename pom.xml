@@ -1236,7 +1236,7 @@
               <arguments>
                 <argument>install</argument>
                 <argument>${project.build.directory}/helm-charts/${project.artifactId}/</argument>
-                <argument>--dry-run</argument>
+                <argument>--dry-run=client</argument>
                 <argument>--generate-name</argument>
               </arguments>
             </configuration>
