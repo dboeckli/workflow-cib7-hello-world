@@ -27,8 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @ActiveProfiles(value = "local")
 @TestPropertySource(
         properties = { "camunda.bpm.job-execution.enabled=false", "camunda.bpm.client.disable-auto-fetching=true",
-                "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:TestApplicationLocalIT",
-                "spring.docker.compose.skip.in-tests=true" })
+                "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:TestApplicationLocalIT" })
 @Testcontainers
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Slf4j
