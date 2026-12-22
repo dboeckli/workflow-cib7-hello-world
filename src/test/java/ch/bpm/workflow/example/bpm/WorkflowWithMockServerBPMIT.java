@@ -2,6 +2,7 @@ package ch.bpm.workflow.example.bpm;
 
 import ch.bpm.workflow.example.common.bpm.variable.token.TokenVariable;
 import ch.bpm.workflow.example.config.RestApiConfiguration;
+import ch.bpm.workflow.example.util.ComposeTestSupport;
 import ch.bpm.workflow.example.util.config.TestCamundaClientConfiguration;
 import ch.guru.springframework.apifirst.client.CustomerApi;
 import ch.guru.springframework.apifirst.model.AddressDto;
@@ -26,12 +27,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.util.TestSocketUtils;
+import org.testcontainers.containers.ComposeContainer;
 import org.testcontainers.containers.MockServerContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.utility.DockerImageName;
@@ -61,14 +65,21 @@ import static org.mockserver.model.HttpResponse.response;
 @TestPropertySource(properties = { "camunda.bpm.job-execution.enabled=false",
         "camunda.bpm.generate-unique-process-engine-name=true",
         "camunda.bpm.generate-unique-process-application-name=true",
-        "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:WorkflowWithMockServerBPMTest",
+        "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:WorkflowWithMockServerBPMIT",
         "spring.datasource.generate-unique-name=true", "camunda.bpm.client.disable-backoff-strategy=true" })
 @Testcontainers
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Deployment(resources = "process.bpmn")
 @Slf4j
 @ActiveProfiles(value = "local")
 @Import(TestCamundaClientConfiguration.class)
-class WorkflowWithMockServerBPMTest {
+class WorkflowWithMockServerBPMIT {
+
+    @Container
+    static final ComposeContainer COMPOSE_CONTAINER = ComposeTestSupport
+        .composeContainer(WorkflowWithMockServerBPMIT.class)
+        .withServices(ComposeTestSupport.LDAP_SERVICE)
+        .withExposedService(ComposeTestSupport.LDAP_SERVICE, ComposeTestSupport.LDAP_PORT, Wait.forHealthcheck());
 
     @LocalServerPort
     private int localServerPort;
@@ -121,6 +132,7 @@ class WorkflowWithMockServerBPMTest {
         int randomPort = TestSocketUtils.findAvailableTcpPort();
         log.info("### Reserving randomPort: " + randomPort);
         registry.add("server.port", () -> randomPort);
+        ComposeTestSupport.registerLdapProperties(registry, COMPOSE_CONTAINER);
     }
 
     @ParameterizedTest
