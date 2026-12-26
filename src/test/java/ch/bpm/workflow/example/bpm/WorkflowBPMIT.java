@@ -2,6 +2,7 @@ package ch.bpm.workflow.example.bpm;
 
 import ch.bpm.workflow.example.common.bpm.WorkflowException;
 import ch.bpm.workflow.example.common.bpm.variable.token.TokenVariable;
+import ch.bpm.workflow.example.util.ComposeTestSupport;
 import ch.bpm.workflow.example.util.config.TestCamundaClientConfiguration;
 import spinjar.tools.jackson.databind.JsonNode;
 import spinjar.tools.jackson.databind.ObjectMapper;
@@ -23,11 +24,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.util.TestSocketUtils;
+import org.testcontainers.containers.ComposeContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
 import javax.sql.DataSource;
 import java.util.Map;
@@ -49,13 +55,23 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @TestPropertySource(properties = { "camunda.bpm.job-execution.enabled=false",
         "camunda.bpm.generate-unique-process-engine-name=true",
         "camunda.bpm.generate-unique-process-application-name=true",
-        "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:WorkflowBPMTest", "spring.datasource.generate-unique-name=true",
-        "spring.docker.compose.file=compose.yaml" })
+        "spring.datasource.hikari.jdbc-url=jdbc:h2:mem:WorkflowBPMIT", "spring.datasource.generate-unique-name=true" })
 @Deployment(resources = "process.bpmn")
 @Slf4j
 @ActiveProfiles(value = "local")
+@Testcontainers
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @Import(TestCamundaClientConfiguration.class)
-class WorkflowBPMTest {
+class WorkflowBPMIT {
+
+    @Container
+    static final ComposeContainer COMPOSE_CONTAINER = ComposeTestSupport.composeContainer(WorkflowBPMIT.class)
+        .withServices(ComposeTestSupport.LDAP_SERVICE, ComposeTestSupport.APIFIRST_SERVICE)
+        .withExposedService(ComposeTestSupport.LDAP_SERVICE, ComposeTestSupport.LDAP_PORT, Wait.forHealthcheck())
+        .withExposedService(ComposeTestSupport.APIFIRST_SERVICE, ComposeTestSupport.APIFIRST_PORT,
+                Wait.forHttp("/actuator/health/readiness")
+                    .forPort(ComposeTestSupport.APIFIRST_PORT)
+                    .forStatusCode(200));
 
     private static final ObjectMapper objectMapper = JsonMapper.builder().build();
 
@@ -90,6 +106,8 @@ class WorkflowBPMTest {
         int randomPort = TestSocketUtils.findAvailableTcpPort();
         log.info("### Reserving randomPort: " + randomPort);
         registry.add("server.port", () -> randomPort);
+        ComposeTestSupport.registerLdapProperties(registry, COMPOSE_CONTAINER);
+        ComposeTestSupport.registerApifirstProperties(registry, COMPOSE_CONTAINER);
     }
 
     @ParameterizedTest

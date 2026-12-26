@@ -3,7 +3,6 @@ services:
     # vegardit/openldap is the maintained successor to the frozen bitnamilegacy/openldap
     # (see https://github.com/bitnami/containers/issues/83267)
     image: vegardit/openldap:2.6.10
-    container_name: ldap
     environment:
       LDAP_INIT_ORG_DN: dc=example,dc=ch
       LDAP_INIT_ORG_NAME: Example, Inc
@@ -15,9 +14,10 @@ services:
       #- 636:636
     healthcheck:
       test: [ "CMD", "ldapsearch", "-x", "-H", "ldap://localhost:389", "-D", "cn=admin,dc=example,dc=ch", "-w", "password", "-b", "dc=example,dc=ch" ]
-      interval: 30s
-      timeout: 10s
-      retries: 5
+      interval: 2s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
     volumes:
       - './ldifs/init_org_tree.ldif:/opt/ldifs/init_org_tree.ldif:ro'
       - './ldifs/init_org_entries.ldif:/opt/ldifs/init_org_entries.ldif:ro'
@@ -26,7 +26,6 @@ services:
   # web UI to browse the LDAP directory (dev only), see https://github.com/dnknth/ldap-ui
   ldap-ui:
     image: dnknth/ldap-ui:0.15.12
-    container_name: ldap-ui
     environment:
       LDAP_URL: ldap://ldap:389/
       BASE_DN: dc=example,dc=ch
@@ -45,7 +44,6 @@ services:
         condition: service_healthy
 
   apifirst-server-jpa:
-    container_name: apifirst-server-jpa
     image: domboeckli/apifirst-server-jpa:0.0.1-snapshot
     pull_policy: always
     environment:
@@ -58,7 +56,6 @@ services:
 
   busybox:
     image: busybox:1.38.0
-    container_name: busybox
     depends_on:
       apifirst-server-jpa:
         condition: service_started

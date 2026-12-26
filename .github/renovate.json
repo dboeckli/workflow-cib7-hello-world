@@ -57,7 +57,10 @@
     },
     "packageRules": [
         {
-            "description": "Ignore Maven APIs/SPIs",
+            "description": "Ignore Maven APIs/SPIs in pom.xml",
+            "matchManagers": [
+                "maven"
+            ],
             "matchDatasources": [
                 "maven"
             ],
@@ -65,6 +68,30 @@
                 "org.apache.maven:*"
             ],
             "enabled": false
+        },
+        {
+            "description": "Use Google Maven Central mirror to avoid Maven Central rate limiting (429/Package lookup failures) in Renovate",
+            "matchDatasources": [
+                "maven"
+            ],
+            "registryUrls": [
+                "https://maven-central.storage-download.googleapis.com/maven2/"
+            ]
+        },
+        {
+            "description": "Preserve CIB seven/Camunda repositories for CIB seven artifacts (broad Google mirror rule overrides pom registryUrls)",
+            "matchDatasources": [
+                "maven"
+            ],
+            "matchPackageNames": [
+                "org.cibseven.*:*",
+                "org.camunda.*:*"
+            ],
+            "registryUrls": [
+                "https://maven-central.storage-download.googleapis.com/maven2/",
+                "https://artifacts.cibseven.org/repository/public/",
+                "https://artifacts.camunda.com/artifactory/public/"
+            ]
         },
         {
             "description": "CIB seven 3.0 supports Spring Boot 4.1.x only; 4.2+ is listed on the Dependency Dashboard and its PR is only created after manual approval once a compatible CIB seven version is available",
