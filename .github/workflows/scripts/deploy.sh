@@ -94,14 +94,14 @@ function verify_parameter() {
 function get_artefacts() {
 	if [[ "${FORCE_DEPLOY}" == "true" ]] || [[ "${BRANCH_NAME}" == "main" ]]; then
 		set -x
-		mvn org.apache.maven.plugins:maven-dependency-plugin:3.6.1:purge-local-repository \
+		"${GITHUB_WORKSPACE}/mvnw" org.apache.maven.plugins:maven-dependency-plugin:3.6.1:purge-local-repository \
 			-DmanualInclude=${GROUP_ID}:"${ARTIFACT_ID}" \
 			-DreResolve=false \
 			-X \
 			-s "${GITHUB_WORKSPACE}/.github/.m2/artifactory/settings.xml" \
 			-Partifactory \
 			-e
-		mvn org.apache.maven.plugins:maven-dependency-plugin:2.10:get \
+		"${GITHUB_WORKSPACE}/mvnw" org.apache.maven.plugins:maven-dependency-plugin:2.10:get \
 			-X \
 			-s "${GITHUB_WORKSPACE}/.github/.m2/artifactory/settings.xml" \
 			-Partifactory \
