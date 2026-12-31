@@ -7,7 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Configuration
 @Slf4j
@@ -27,8 +27,13 @@ public class RestApiConfiguration {
     private String context;
 
     @Bean
-    public CustomerApi customerApi(RestTemplate customRestTemplate) {
-        ApiClient apiClient = new ApiClient(customRestTemplate);
+    public RestClient customRestClient() {
+        return ApiClient.buildRestClient();
+    }
+
+    @Bean
+    public CustomerApi customerApi(RestClient customRestClient) {
+        ApiClient apiClient = new ApiClient(customRestClient);
 
         apiClient.addDefaultHeader("Accept", "application/json");
         apiClient.setBasePath(protocol + "://" + host + ":" + port + "/" + context);

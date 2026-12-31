@@ -729,7 +729,7 @@
             <configuration>
               <inputSpec>${project.build.directory}/apifirst-client/openapi.yaml</inputSpec>
               <generatorName>java</generatorName>
-              <library>resttemplate</library>
+              <library>restclient</library>
 
               <generateApis>true</generateApis>
               <generateApiDocumentation>false</generateApiDocumentation>
